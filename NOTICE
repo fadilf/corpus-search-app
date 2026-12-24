@@ -1,0 +1,9 @@
+corpus-search
+Copyright 2026 Fadil Eledath
+
+The sample corpus (sample/files) contains public-domain texts; see sample/README.md.
+
+Builds and Docker images also contain third-party software under its own licenses.
+`npm run build` lists it in .next/standalone/THIRD_PARTY_LICENSES.txt (/app in the image).
+It includes libvips and related libraries under the GNU Lesser General Public License,
+version 3 or later (texts in licenses/).

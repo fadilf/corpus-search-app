@@ -1,0 +1,11 @@
+.git
+.next
+node_modules
+data
+data-sample
+bundle
+site
+tests
+**/.env*
+!.env.example
+*.tsbuildinfo

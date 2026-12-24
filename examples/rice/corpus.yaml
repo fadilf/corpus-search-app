@@ -1,0 +1,31 @@
+# Settings for the Rice student publications: see README.md in this folder. Format: docs/bundle-format.md
+name: Rice Corpus Search
+description: Search the Rice student newspaper and yearbook.
+
+collections:
+  thresher:
+    name: The Thresher
+    label: Newspaper
+    item: issue
+    cite: date
+  campanile:
+    name: The Campanile
+    label: Yearbook
+    item: volume
+    cite: date
+
+source:
+  label: Rice Digital Collections
+
+search:
+  placeholder: Search every page, e.g. KTRU or "student senate"
+
+agent:
+  about: |
+    OCR text of Rice University's student publications.
+    OCR has errors (misread letters, broken words, columns run together). Text is historical and may contain outdated or offensive language.
+  placeholder: e.g. When did the newspaper first report on coeducational dorms?
+  examples:
+    - Compare how students reacted to the Spanish Flu vs COVID-19
+    - Give an overview of protests at Rice
+    - What is something funny that happened at Rice?

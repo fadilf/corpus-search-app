@@ -1,0 +1,3 @@
+# Your site: corpus.yaml, .env, documents, the built corpus and app.db. Nothing here is committed.
+*
+!.gitignore

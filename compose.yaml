@@ -1,0 +1,38 @@
+# docs/deploy.md explains how to use this. Everything of yours is in ./site.
+name: corpus-search
+services:
+  app:
+    build: .
+    image: corpus-search
+    init: true
+    restart: unless-stopped
+    ports:
+      # Only this machine can reach the port. The https profile, or a proxy of your own, serves it to others.
+      - "127.0.0.1:${PORT:-3000}:3000"
+    volumes:
+      - ./site:/site
+    extra_hosts:
+      # Lets the app reach an AI server on this machine, e.g. Ollama, at http://host.docker.internal:11434/v1
+      - "host.docker.internal:host-gateway"
+    security_opt:
+      - no-new-privileges:true
+
+  # Serves the site at its domain with a certificate: docker compose --profile https up -d
+  caddy:
+    image: caddy:2-alpine
+    profiles: [https]
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    volumes:
+      - ./site/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on:
+      - app
+
+volumes:
+  caddy_data:
+  caddy_config:

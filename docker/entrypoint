@@ -1,0 +1,12 @@
+#!/bin/sh
+# Started as root, continue as the user who owns the site folder, so files the app
+# writes belong to them. A folder owned by root is used as root.
+set -e
+if [ "$(id -u)" = 0 ]; then
+  uid=$(stat -c %u /site) gid=$(stat -c %g /site)
+  if [ "$uid" != 0 ]; then
+    export HOME=/tmp
+    exec setpriv --reuid="$uid" --regid="$gid" --clear-groups "$@"
+  fi
+fi
+exec "$@"

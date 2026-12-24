@@ -1,0 +1,3 @@
+#!/bin/sh
+# Through entrypoint, so `docker compose exec app corpus …` also runs as the owner of the site folder.
+exec entrypoint node /app/corpus.mjs "$@"

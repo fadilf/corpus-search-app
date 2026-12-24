@@ -1,0 +1,30 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build
+  docker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - run: docker compose build
+      - name: Run the sample corpus
+        run: |
+          docker compose run --rm -T app sh -c 'cp /app/sample/corpus.yaml . && corpus init --provider none && corpus import folder /app/sample/files && corpus build && corpus doctor'
+          docker compose up -d
+          curl --fail --silent --retry 20 --retry-delay 1 --retry-all-errors http://localhost:3000/api/health

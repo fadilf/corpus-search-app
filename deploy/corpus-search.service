@@ -1,0 +1,29 @@
+# Runs the site without Docker. docs/deploy.md explains the folders and the user.
+[Unit]
+Description=Corpus search
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=archive
+WorkingDirectory=/srv/archive
+Environment=SITE_DIR=/srv/archive
+Environment=HOSTNAME=127.0.0.1 PORT=3000
+ExecStart=/usr/bin/node /opt/corpus-search/.next/standalone/corpus.mjs start
+Restart=on-failure
+RestartSec=10
+
+# The app may write only to the site folder.
+ProtectSystem=strict
+ReadWritePaths=/srv/archive
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+NoNewPrivileges=yes
+ProtectKernelTunables=yes
+ProtectControlGroups=yes
+RestrictSUIDSGID=yes
+UMask=0027
+
+[Install]
+WantedBy=multi-user.target

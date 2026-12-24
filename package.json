@@ -1,0 +1,57 @@
+{
+  "name": "corpus-search",
+  "version": "0.1.0",
+  "description": "Full-text and agent search for a document archive",
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/fadilf/corpus-search-app.git"
+  },
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build && node scripts/pack.mjs",
+    "start": "node .next/standalone/corpus.mjs start",
+    "corpus": "tsx scripts/corpus.ts",
+    "sample": "tsx scripts/sample.ts",
+    "test": "tsx --test tests/*.test.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "@ai-sdk/openai-compatible": "^3.0.97",
+    "@ai-sdk/react": "^4.0.189",
+    "@aws-sdk/client-s3": "^3.1179.0",
+    "@embedpdf/pdfium": "^2.15.1",
+    "@openrouter/ai-sdk-provider": "^3.1.0",
+    "@vscode/ripgrep": "^1.18.0",
+    "ai": "^7.0.184",
+    "better-sqlite3": "^13.2.0",
+    "next": "^16.4.6",
+    "next-auth": "^5.0.0-beta.32",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-markdown": "^10.1.0",
+    "remark-gfm": "^4.0.1",
+    "sharp": "^0.35.6",
+    "yaml": "^2.9.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/better-sqlite3": "^9.6.0",
+    "@types/node": "^22.20.7",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "esbuild": "^0.28.2",
+    "mdast-util-from-markdown": "^2.1.0",
+    "mdast-util-gfm": "^3.1.0",
+    "mdast-util-to-string": "^4.0.0",
+    "micromark-extension-gfm": "^3.0.0",
+    "parse5": "^8.1.1",
+    "tsx": "^4.23.15",
+    "typescript": "^5.9.3"
+  }
+}

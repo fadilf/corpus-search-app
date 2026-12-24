@@ -1,0 +1,15 @@
+# A small public-domain corpus to try the app with, and what the tests run on. See sample/README.md.
+name: Speeches & Songs
+description: A sample archive of early US inaugural addresses and poems by William Blake.
+collections:
+  speeches: { name: Inaugural Addresses, label: Speech, item: speech, items: speeches }
+  poems: { name: Songs of Innocence and of Experience, label: Poems, item: book }
+fields:
+  author: { label: Author }
+search:
+  placeholder: Search speeches and poems
+agent:
+  about: Early United States presidential inaugural addresses, and poems by William Blake.
+  examples:
+    - How did Lincoln's view of the Union change between his two inaugurals?
+    - What animals appear in Blake's poems?
